@@ -1,0 +1,48 @@
+name: Plot figures
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "feed/**"
+      - "plot/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/plot.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Each run replots every snapshot, so a newer run supersedes an older one.
+concurrency:
+  group: plot
+  cancel-in-progress: true
+
+jobs:
+  plot:
+    name: Plot figures
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13"
+          enable-cache: true
+
+      - name: Plot figures
+        run: make figures
+
+      - name: Push figures to gh-pages
+        uses: s0/git-publish-subdir-action@v2.6.0
+        env:
+          REPO: self
+          BRANCH: gh-pages
+          FOLDER: figures
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MESSAGE: "Update figures for {sha}"
+          SKIP_EMPTY_COMMITS: true
