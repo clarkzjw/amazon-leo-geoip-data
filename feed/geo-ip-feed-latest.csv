@@ -1,5 +1,5 @@
-# Amazon LEO Geofeed, last updated (rfc3339): 2026-11-25T20:02:37.633382388Z
-# Number of records: 506
+# Amazon LEO Geofeed, last updated (rfc3339): 2026-12-16T20:02:40.077369909Z
+# Number of records: 511
 35.97.160.0/20,DE,,,
 35.97.160.0/24,DE,DE-HE,Frankfurt,
 35.97.176.0/20,AR,,,
@@ -329,6 +329,10 @@
 35.109.189.0/24,ES,ES-MD,Madrid,
 35.109.190.0/24,ES,ES-MD,Madrid,
 35.109.191.0/24,ES,ES-MD,Madrid,
+35.109.192.0/24,JP,JP-27,Osaka,
+35.109.193.0/24,JP,JP-27,Osaka,
+35.109.194.0/24,JP,JP-27,Osaka,
+35.109.195.0/24,JP,JP-27,Osaka,
 35.110.0.0/24,CA,CA-ON,Toronto,
 35.110.1.0/24,CA,CA-ON,Toronto,
 35.110.2.0/24,CA,CA-ON,Toronto,
@@ -506,3 +510,4 @@
 2631:80:1800::/48,US,US-FL,Miami,
 2631:80:1a00::/48,US,US-GA,Atlanta,
 2631:80:1c00::/48,ES,ES-MD,Madrid,
+2631:80:1e00::/48,JP,JP-27,Osaka,
